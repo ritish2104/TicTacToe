@@ -1,34 +1,43 @@
 package ticTacToeGame;
 
+import java.util.Random;
+
 public class TicTacToeGame {
 
-    // 1. State Update Method
-    // This reusable method updates the board state based on indices
-    public static void updateBoard(char[][] board, int row, int col, char symbol) {
-        // 2. Array Indexing
-        // Assigning the symbol ('X' or 'O') to the target position
-        board[row][col] = symbol;
-        
-        System.out.println("Board updated: " + symbol + " placed at (" + row + "," + col + ")");
+    public static void computerMove(char[][] board, char symbol) {
+        Random rand = new Random();
+        int row, col, slot;
+        boolean placed = false;
+
+        // 1. Loop Until Valid
+        // The computer keeps guessing until it finds an empty cell
+        do {
+            // 2. Random Generation
+            // Generates a slot between 1 and 9
+            slot = rand.nextInt(9) + 1;
+
+            // 3. Logic Reuse (Calling UC4 Mapping)
+            row = (slot - 1) / 3;
+            col = (slot - 1) % 3;
+
+            // 4. Logic Reuse (Calling UC5 Validation)
+            if (board[row][col] == '-') {
+                // 5. Logic Reuse (Calling UC6 Update)
+                board[row][col] = symbol;
+                placed = true;
+                System.out.println("Computer placed " + symbol + " in slot " + slot);
+            }
+        } while (!placed); 
     }
 
     public static void main(String[] args) {
-        // Initialize an empty board
         char[][] board = {
-            {'-', '-', '-'},
+            {'X', '-', '-'},
             {'-', '-', '-'},
             {'-', '-', '-'}
         };
-
-        // Assume UC4/UC5 provided valid coordinates (1, 1) and symbol 'X'
-        updateBoard(board, 1, 1, 'X');
-
-        // Displaying the updated state
-        for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 3; j++) {
-                System.out.print(board[i][j] + " ");
-            }
-            System.out.println();
-        }
+        
+        // Simulate Computer's turn with symbol 'O'
+        computerMove(board, 'O');
     }
 }
