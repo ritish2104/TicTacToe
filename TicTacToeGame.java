@@ -2,36 +2,33 @@ package ticTacToeGame;
 
 public class TicTacToeGame {
 
-    // 1. Validation Logic Method
-    public static boolean isValidMove(char[][] board, int row, int col) {
-        // 2. Boundary Checking
-        // Ensures the generated indices are within the 0-2 range.
-        if (row < 0 || row > 2 || col < 0 || col > 2) {
-            System.out.println("Error: Move is out of bounds!");
-            return false;
-        }
-
-        // 3. Defensive Programming (Cell Occupancy Check)
-        // Ensures the cell is still the empty placeholder '-'.
-        if (board[row][col] != '-') {
-            System.out.println("Error: This cell is already occupied!");
-            return false;
-        }
-
-        // Move is both in bounds and cell is empty
-        return true;
+    // 1. State Update Method
+    // This reusable method updates the board state based on indices
+    public static void updateBoard(char[][] board, int row, int col, char symbol) {
+        // 2. Array Indexing
+        // Assigning the symbol ('X' or 'O') to the target position
+        board[row][col] = symbol;
+        
+        System.out.println("Board updated: " + symbol + " placed at (" + row + "," + col + ")");
     }
 
     public static void main(String[] args) {
-        // Example setup from UC1
-        char[][] board = {{'-', 'X', '-'}, {'-', '-', '-'}, {'-', '-', '-'}};
+        // Initialize an empty board
+        char[][] board = {
+            {'-', '-', '-'},
+            {'-', '-', '-'},
+            {'-', '-', '-'}
+        };
 
-        // Testing an invalid move (already occupied by 'X' at 0, 1)
-        boolean check1 = isValidMove(board, 0, 1);
-        System.out.println("Is move to (0,1) valid? " + check1);
+        // Assume UC4/UC5 provided valid coordinates (1, 1) and symbol 'X'
+        updateBoard(board, 1, 1, 'X');
 
-        // Testing a valid move (empty cell at 1, 1)
-        boolean check2 = isValidMove(board, 1, 1);
-        System.out.println("Is move to (1,1) valid? " + check2);
+        // Displaying the updated state
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                System.out.print(board[i][j] + " ");
+            }
+            System.out.println();
+        }
     }
 }
