@@ -1,27 +1,37 @@
 package ticTacToeGame;
 
-public class TicTacToeGame {
+
+	import java.util.Random;
+
+	public class TicTacToeGame {
 	    public static void main(String[] args) {
-	        // 1. 2D Array (Board Representation)
-	        // Creates a table with 3 rows and 3 columns
-	        char[][] board = new char[3][3];
+	        // Game State Variables to track symbols and current player
+	        char player1Symbol, player2Symbol;
+	        String currentPlayer;
 
-	        // 2. Initialization Logic
-	        // Filling each cell with a placeholder symbol '-'
-	        for (int i = 0; i < 3; i++) {       // Outer loop handles rows
-	            for (int j = 0; j < 3; j++) {   // Inner loop handles columns
-	                board[i][j] = '-';          // Indicates the cell is not yet occupied
-	            }
+	        // 1. Random Number Generation
+	        // Using Random class to simulate a coin toss (0 or 1)
+	        Random rand = new Random();
+	        int toss = rand.nextInt(2); 
+
+	        // 2. Conditional Logic
+	        // Deciding which player starts and assigning symbols
+	        if (toss == 0) {
+	            currentPlayer = "Player 1";
+	            player1Symbol = 'X';
+	            player2Symbol = 'O';
+	            System.out.println("Toss Result: 0 (Player 1 won the toss)");
+	        } else {
+	            currentPlayer = "Player 2";
+	            player1Symbol = 'O';
+	            player2Symbol = 'X';
+	            System.out.println("Toss Result: 1 (Player 2 won the toss)");
 	        }
 
-	        // 3. Console Output Formatting
-	        // Printing the board in a readable format
-	        System.out.println("Empty Tic-Tac-Toe Board:");
-	        for (int i = 0; i < 3; i++) {
-	            for (int j = 0; j < 3; j++) {
-	                System.out.print(board[i][j] + " "); // Proper spacing for clarity
-	            }
-	            System.out.println(); // Moves to the next row[cite: 1]
-	        }
+	        // 3. Storing and Displaying the Result
+	        System.out.println(currentPlayer + " starts first with symbol: " + 
+	                          (toss == 0 ? player1Symbol : player2Symbol));
+	        System.out.println("Player 1 Symbol: " + player1Symbol);
+	        System.out.println("Player 2 Symbol: " + player2Symbol);
 	    }
-}
+	}
