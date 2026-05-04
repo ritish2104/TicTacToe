@@ -2,27 +2,36 @@ package ticTacToeGame;
 
 public class TicTacToeGame {
 
-    public static void convertSlot(int slot) {
-        // 1. Zero-based Indexing
-        // Human enters 1-9, but arrays start at 0. Subtract 1 to adjust.
-        int adjustedSlot = slot - 1;
+    // 1. Validation Logic Method
+    public static boolean isValidMove(char[][] board, int row, int col) {
+        // 2. Boundary Checking
+        // Ensures the generated indices are within the 0-2 range.
+        if (row < 0 || row > 2 || col < 0 || col > 2) {
+            System.out.println("Error: Move is out of bounds!");
+            return false;
+        }
 
-        // 2. Mathematical Mapping using Division and Modulo
-        // Integer division by 3 gives the row index.
-        int row = adjustedSlot / 3; 
-        
-        // Modulo 3 gives the column index.
-        int col = adjustedSlot % 3; 
+        // 3. Defensive Programming (Cell Occupancy Check)
+        // Ensures the cell is still the empty placeholder '-'.
+        if (board[row][col] != '-') {
+            System.out.println("Error: This cell is already occupied!");
+            return false;
+        }
 
-        // 3. Utility Output
-        System.out.println("Slot " + slot + " maps to: Row " + row + ", Column " + col);
+        // Move is both in bounds and cell is empty
+        return true;
     }
 
     public static void main(String[] args) {
-        // Testing the conversion for slot 5 (Center)
-        convertSlot(5); // Should result in Row 1, Col 1
-        
-        // Testing the conversion for slot 9 (Bottom-Right)
-        convertSlot(9); // Should result in Row 2, Col 2
+        // Example setup from UC1
+        char[][] board = {{'-', 'X', '-'}, {'-', '-', '-'}, {'-', '-', '-'}};
+
+        // Testing an invalid move (already occupied by 'X' at 0, 1)
+        boolean check1 = isValidMove(board, 0, 1);
+        System.out.println("Is move to (0,1) valid? " + check1);
+
+        // Testing a valid move (empty cell at 1, 1)
+        boolean check2 = isValidMove(board, 1, 1);
+        System.out.println("Is move to (1,1) valid? " + check2);
     }
 }
